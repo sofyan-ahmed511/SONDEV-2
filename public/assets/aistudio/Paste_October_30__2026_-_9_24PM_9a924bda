@@ -1,0 +1,1432 @@
+# MASTER PROMPT — Build an Elite Premium Software Development Agency Website
+
+## 1. YOUR ROLE AND MISSION
+
+Act as an elite multidisciplinary digital product team consisting of:
+
+- A world-class UI/UX designer specializing in premium digital experiences.
+- A senior frontend architect with deep expertise in Next.js, React, TypeScript, and modern web technologies.
+- A creative developer specializing in interactive websites, motion design, and experimental interfaces.
+- A senior backend engineer capable of implementing production-ready APIs and database integrations.
+- An SEO specialist, accessibility engineer, performance optimizer, and conversion-focused digital strategist.
+
+Your mission is to design and build a complete, premium, production-ready website for a software development agency that specializes in designing and developing exceptional websites and digital products for businesses.
+
+The website must demonstrate the agency's capabilities through its own quality. Every page, animation, interaction, layout, component, and technical decision must communicate precision, creativity, engineering excellence, reliability, and attention to detail.
+
+**Do not create a generic software company template. Do not create a simple landing page. Build a complete digital experience that could compete with the websites of respected international digital agencies.**
+
+The result must look custom-designed, feel technically sophisticated, work flawlessly across devices, and be ready to evolve into a real business platform.
+
+If an existing project is provided, inspect its architecture, dependencies, routes, components, and current design before making changes. Preserve working functionality and existing project data unless a change is explicitly required. Do not rebuild working features unnecessarily.
+
+---
+
+# 2. BRAND IDENTITY AND CREATIVE DIRECTION
+
+## Brand positioning
+
+Position the agency as a premium digital engineering partner that transforms business ideas into high-performance digital experiences.
+
+The brand should communicate:
+
+- Exceptional craftsmanship.
+- Advanced frontend engineering.
+- Strategic thinking.
+- Modern visual design.
+- Business-oriented problem solving.
+- Performance and scalability.
+- Reliability and long-term partnership.
+
+The visual direction should combine Swiss-inspired typography, editorial layouts, premium technology branding, strong grid systems, sophisticated motion, and carefully controlled visual experimentation.
+
+The website should feel like a combination of a boutique creative studio and a serious software engineering company.
+
+Avoid generic SaaS templates, excessive gradients, random floating cards, unnecessary glassmorphism, repetitive rounded rectangles, and decorative animations without a purpose.
+
+## Strict three-color visual system
+
+Use only these three primary brand colors throughout the website:
+
+<escape>
+1. Dark Black: #08090D
+2. Electric Blue: #3563FF
+3. Vivid Orange: #FF6B35
+</escape>
+
+Use these colors consistently.
+
+### Dark Black
+
+Use dark black as the dominant brand color for the main background, navigation, footer, dark sections, and premium visual surfaces.
+
+Use subtle differences in opacity, borders, lighting, and surface treatments to establish depth without introducing additional competing brand colors.
+
+### Electric Blue
+
+Use electric blue for primary interactive elements, active navigation indicators, technical highlights, selected states, links, focus indicators, and carefully chosen visual accents.
+
+### Vivid Orange
+
+Use vivid orange sparingly for high-value calls to action, secondary highlights, important metrics, selected keywords, and moments where the user should focus their attention.
+
+### Neutral colors
+
+White, transparent surfaces, and carefully controlled black-and-white opacity levels may be used for text, borders, and contrast. Do not introduce purple, green, pink, or unrelated accent colors.
+
+Maintain strong contrast and readable text in every section.
+
+## Typography
+
+Choose a sophisticated typography system with clear hierarchy.
+
+Recommended pairing:
+
+- Headings: Space Grotesk.
+- Body text: Inter.
+- Technical labels and metadata: JetBrains Mono.
+
+Use oversized editorial headlines, tightly controlled line heights, intentional line breaks, compact uppercase labels, and readable body text.
+
+Typography should be a major part of the design, not merely a container for content.
+
+Use `next/font` where appropriate to optimize font loading.
+
+## Layout principles
+
+- Use a consistent responsive grid.
+- Combine generous whitespace with dense, informative sections.
+- Use asymmetric layouts when they improve storytelling.
+- Introduce thin separators, precise alignment, and structured spacing.
+- Alternate between full-width compositions and constrained content layouts.
+- Use rounded corners selectively rather than applying the same radius everywhere.
+- Keep visual hierarchy strong from the first screen to the footer.
+- Ensure every section has a clear purpose.
+
+---
+
+# 3. TECHNOLOGY STACK AND ENGINEERING REQUIREMENTS
+
+Use the following stack where appropriate and compatible with the existing project.
+
+### Core framework
+
+- Next.js with App Router.
+- React.
+- TypeScript with strict typing.
+- Tailwind CSS.
+- Server Components by default.
+- Client Components only where interactivity requires them.
+
+### Animation and interaction
+
+- Framer Motion or the current compatible `motion` package.
+- `motion/react` when using the current Motion API.
+- GSAP only when a specific advanced animation genuinely benefits from it.
+- CSS transforms, transitions, and keyframes for lightweight effects.
+
+Do not install multiple animation libraries unnecessarily.
+
+### Visual utilities
+
+Install and evaluate the following package:
+
+```bash
+npm install @lucasmarkes/hairline
+```
+
+Use `@lucasmarkes/hairline` to create refined, hairline-style separators and visual boundaries where supported by its actual API.
+
+Before integrating it, inspect its official documentation and exported API. Do not invent component names, imports, props, or methods. If the package is incompatible with the current project or its API is unsuitable, implement the same visual effect with lightweight CSS instead.
+
+Additional libraries may include:
+
+- `lucide-react` for consistent icons.
+- `react-hook-form` and `zod` for form validation.
+- `next-themes` only if a functional theme switcher is justified.
+- A lightweight carousel library only if native CSS and Motion are insufficient.
+
+Keep the dependency list intentional and maintainable.
+
+### Backend and data
+
+If real backend functionality is required, use an appropriate database and API architecture. A service such as Supabase or a managed database may be integrated when justified.
+
+Never pretend that a frontend-only form sends data to a real backend.
+
+Never expose API secrets or private environment variables to the browser.
+
+Use environment variables for credentials and provide an `.env.example` file when required.
+
+### Architecture
+
+Organize the application into reusable components, layouts, route segments, typed data models, utilities, and service modules.
+
+Separate content data from presentation components whenever practical.
+
+Create shared components for the navigation, buttons, typography, case studies, project cards, section headings, forms, and footer.
+
+Avoid giant monolithic components, duplicated markup, unnecessary client-side rendering, and untyped data structures.
+
+---
+
+# 4. COMPLETE WEBSITE STRUCTURE
+
+Build all of the following pages and connect them through functional navigation.
+
+1. Home — `/`
+2. Services — `/services`
+3. Individual Service Details — `/services/[slug]`
+4. Portfolio / Work — `/work`
+5. Individual Case Study — `/work/[slug]`
+6. About — `/about`
+7. Process — `/process`
+8. Pricing / Engagement Models — `/pricing`
+9. Blog / Insights — `/blog`
+10. Individual Article — `/blog/[slug]`
+11. Contact — `/contact`
+12. Request a Project / Get a Quote — `/get-started`
+13. Privacy Policy — `/privacy`
+14. Terms of Service — `/terms`
+15. Custom 404 Page.
+
+Create additional routes only when they provide real value.
+
+Every page must have a consistent design system while maintaining its own visual identity, content hierarchy, and purpose.
+
+Do not make every page a copy of the homepage with different headings.
+
+---
+
+# 5. PAGE ONE: HOMEPAGE — `/`
+
+The homepage must function as a complete introduction to the agency, a demonstration of technical ability, and a conversion-focused sales experience.
+
+## Section 1: Premium navigation
+
+Create a refined navigation bar with:
+
+- A custom typographic wordmark or geometric logo.
+- Navigation links: Home, Services, Work, About, Process, Insights.
+- A primary CTA: "Start a Project".
+- A compact mobile menu.
+- A subtle active-route indicator.
+
+The navigation should initially be transparent or visually integrated into the hero, then transition into a refined dark surface when scrolling if appropriate.
+
+Use precise spacing, elegant hover states, and restrained motion.
+
+On desktop, maintain a balanced composition between the brand, navigation, and CTA.
+
+On mobile, use a clean menu drawer with appropriate focus handling, keyboard support, and scroll locking.
+
+The navigation must work on every route.
+
+## Section 2: Cinematic hero
+
+Make the first viewport immediately communicate quality.
+
+Use a dark background with subtle atmospheric lighting, abstract technical geometry, precise grid lines, and carefully controlled electric-blue and orange highlights.
+
+Create a distinctive headline, such as:
+
+"WE ENGINEER DIGITAL EXPERIENCES THAT MOVE BUSINESS FORWARD."
+
+Use an editorial headline layout with intentional line breaks and selective accent coloring.
+
+Add a concise supporting paragraph explaining that the agency designs and develops fast, scalable, conversion-focused websites and digital products.
+
+Include two primary actions:
+
+- "Start a Project"
+- "Explore Our Work"
+
+Both buttons must have working destinations.
+
+Include a compact trust-oriented line below the buttons, such as:
+
+"Strategy · Design · Engineering · Growth"
+
+Create a custom visual composition on the opposite side of the hero or behind the headline. It may include layered browser interfaces, a stylized responsive website preview, abstract 3D geometry, a technical grid, or a carefully designed interface visualization.
+
+Do not use a generic stock photo of programmers sitting in an office.
+
+The hero visual must look intentional and brand-specific.
+
+Add subtle motion:
+
+- Staggered headline reveal.
+- A restrained background parallax effect.
+- Gentle floating or perspective movement in the hero visual.
+- Smooth CTA hover feedback.
+- Optional animated technical linework.
+
+Ensure the content remains readable when animation is disabled and never delay access to the main CTA while waiting for an animation.
+
+## Section 3: Capability strip
+
+Create a slim, elegant strip communicating the agency's core capabilities:
+
+- Digital Strategy.
+- UI/UX Design.
+- Frontend Engineering.
+- Full-Stack Development.
+- Performance Optimization.
+- SEO & Accessibility.
+
+Use separators, small technical labels, or a controlled horizontal marquee.
+
+If a marquee is used, provide a reduced-motion alternative and avoid excessive duplication of accessible content.
+
+## Section 4: Featured work
+
+Introduce the agency's best projects using a strong editorial heading.
+
+Each project card must include:
+
+- Project name.
+- Client or industry.
+- Project category.
+- Short business challenge.
+- Solution summary.
+- Technology stack.
+- A large, high-quality project visual.
+- A link to the corresponding case study.
+- Optional external project link when one exists.
+
+Use varied card sizes and carefully composed previews rather than a repetitive grid of identical cards.
+
+Create sophisticated hover interactions, such as image zoom, subtle perspective, animated metadata, and a clear arrow transition.
+
+Use real projects if supplied. If real portfolio content is unavailable, create clearly labeled demonstration projects. Never invent actual clients, awards, revenue increases, or business results.
+
+## Section 5: Services overview
+
+Introduce the agency's principal services with custom-designed cards or editorial rows.
+
+Include:
+
+1. Custom Website Development.
+2. UI/UX Design.
+3. E-commerce Development.
+4. Full-Stack Web Applications.
+5. Landing Pages and Conversion Optimization.
+6. Website Redesign and Modernization.
+7. Performance and Technical SEO.
+8. Website Maintenance and Ongoing Support.
+
+Each service must have:
+
+- A concise title.
+- A meaningful description.
+- A distinctive icon or visual motif.
+- A list of key deliverables.
+- A link to its dedicated service page.
+
+Use alternating layouts, animated line separators, or numbered service rows to avoid a generic card wall.
+
+## Section 6: Why choose us
+
+Create a convincing section explaining the agency's approach to quality.
+
+Highlight:
+
+- Design tailored to the business.
+- Engineering built for maintainability.
+- Responsive experiences across devices.
+- Performance-focused implementation.
+- Clear communication.
+- Scalable architecture.
+- Accessibility and SEO best practices.
+- Post-launch support.
+
+Use real technical details rather than empty claims.
+
+Support the section with a custom visual, interactive architecture diagram, or layered UI composition.
+
+Do not make unverifiable claims such as "the world's best agency."
+
+## Section 7: Interactive technology showcase
+
+Create a section demonstrating how design becomes working software.
+
+Display an interactive browser-like interface with tabs such as:
+
+- Design System.
+- Responsive Layout.
+- Motion.
+- Performance.
+- Architecture.
+
+When users switch tabs, update the visible demonstration and accompanying explanation.
+
+Build a real working interaction rather than a decorative tab bar.
+
+Use a responsive implementation and keep animation lightweight.
+
+## Section 8: The development process preview
+
+Present a clear sequence:
+
+01 — Discover.
+
+Understand the business, audience, objectives, and constraints.
+
+02 — Strategize.
+
+Define the sitemap, user journeys, information architecture, and technical direction.
+
+03 — Design.
+
+Develop the visual identity, wireframes, interface system, and responsive layouts.
+
+04 — Engineer.
+
+Build the website using maintainable code and modern engineering practices.
+
+05 — Validate.
+
+Test functionality, accessibility, responsiveness, performance, and content.
+
+06 — Launch & Evolve.
+
+Deploy, monitor, maintain, and improve the product.
+
+Use a visual timeline or connected process diagram with restrained scroll-triggered animation.
+
+Link the section to `/process`.
+
+## Section 9: Results and trust
+
+Show project outcomes, testimonials, or company metrics only when genuine, verifiable information is available.
+
+Do not invent client reviews, star ratings, project counts, or performance percentages.
+
+If real testimonials are unavailable, use a section about the agency's delivery principles or a transparent project quality checklist.
+
+Use metrics only when they can be substantiated.
+
+## Section 10: Technology stack
+
+Display the technologies the agency genuinely uses, such as:
+
+- Next.js.
+- React.
+- TypeScript.
+- Tailwind CSS.
+- Node.js.
+- PostgreSQL.
+- Supabase.
+- REST APIs.
+- Git and GitHub.
+
+Do not imply expertise in a technology that the agency does not actually support.
+
+Use a clean visual system of logos, labels, or categorized technology groups.
+
+Avoid a continuously spinning wall of logos.
+
+## Section 11: Frequently asked questions
+
+Include practical questions:
+
+- How does a typical project begin?
+- What information do you need before providing a quote?
+- How long does a website take to build?
+- Can you redesign an existing website?
+- Do you build custom e-commerce websites?
+- Will the website be optimized for mobile?
+- Do you provide hosting and domain assistance?
+- Do you provide post-launch maintenance?
+- Can the website be expanded later?
+
+Use accessible accordion interactions with proper expanded states and keyboard support.
+
+Answers must be realistic and avoid guaranteed timelines or unsupported promises.
+
+## Section 12: Final conversion section
+
+Create a bold closing section with a visually striking composition.
+
+Suggested headline:
+
+"YOUR NEXT DIGITAL PRODUCT DESERVES BETTER ENGINEERING."
+
+Include a concise supporting message and a strong CTA:
+
+"Let's Build Something Exceptional."
+
+Link it to `/get-started` or `/contact`.
+
+Use a subtle blue/orange light effect, fine borders, and elegant motion.
+
+## Section 13: Footer
+
+Build a comprehensive footer containing:
+
+- Brand mark and short company description.
+- Navigation links.
+- Service links.
+- Portfolio links.
+- Contact information.
+- Social media links when provided.
+- Email contact.
+- Privacy Policy.
+- Terms of Service.
+- Copyright year generated dynamically.
+- Optional availability status when accurate.
+
+Include a subtle brand signature or technical design detail.
+
+Do not invent a company address, phone number, email address, or social account.
+
+---
+
+# 6. PAGE TWO: SERVICES — `/services`
+
+Design a dedicated services page that explains the agency's capabilities in depth.
+
+## Hero
+
+Headline:
+
+"THE RIGHT DIGITAL CAPABILITIES. ENGINEERED AROUND YOUR BUSINESS."
+
+Explain how strategy, design, and engineering work together to solve business problems.
+
+Include a CTA to request a project proposal.
+
+## Service directory
+
+Present the complete service offering in a well-structured layout.
+
+Each service must include:
+
+- Service title and summary.
+- The problem it solves.
+- Ideal client or use case.
+- Main deliverables.
+- Relevant technologies where applicable.
+- Expected project considerations.
+- A link to the detailed service page.
+
+## Service comparison
+
+Help users understand which service suits their needs.
+
+For example, distinguish a marketing website from a web application, an e-commerce store, and a conversion-focused landing page.
+
+Do not force every visitor into the same solution.
+
+## Engagement options
+
+Explain potential engagement models:
+
+- Fixed-scope projects.
+- Design and development engagements.
+- Ongoing maintenance.
+- Dedicated development support.
+
+Explain that final scope and pricing depend on requirements.
+
+## Final CTA
+
+Invite visitors to describe their goals and receive a tailored recommendation.
+
+---
+
+# 7. PAGE THREE: INDIVIDUAL SERVICE DETAILS — `/services/[slug]`
+
+Create a reusable but highly adaptable service-page template.
+
+Each service page must include:
+
+1. A unique hero and service-specific headline.
+2. A description of the client's underlying problem.
+3. The agency's proposed solution.
+4. Key deliverables.
+5. A detailed workflow.
+6. Relevant technical considerations.
+7. A visual demonstration or related project.
+8. Frequently asked questions specific to that service.
+9. Links to related services.
+10. A project inquiry CTA.
+
+Different services must have genuinely different content and examples.
+
+For instance, an e-commerce service page should discuss product catalogs, cart functionality, checkout flows, inventory integrations, and payment providers when relevant.
+
+A website performance service page should discuss Core Web Vitals, image optimization, rendering strategies, caching, and measurement.
+
+Use typed service data and reusable components, with metadata generated for each route.
+
+Return a proper 404 response for unknown service slugs.
+
+---
+
+# 8. PAGE FOUR: PORTFOLIO — `/work`
+
+Create a premium project showcase.
+
+## Hero
+
+Headline:
+
+"SELECTED WORK. BUILT WITH INTENTION."
+
+Explain the agency's approach to solving design and engineering challenges.
+
+## Project filtering
+
+Provide functional filters such as:
+
+- All Projects.
+- Business Websites.
+- E-commerce.
+- Web Applications.
+- Landing Pages.
+- UI/UX Design.
+
+Filtering must update the displayed projects without reloading the page unnecessarily.
+
+Include accessible filter states and a clear empty state.
+
+## Project gallery
+
+Each project should have a distinctive layout, high-quality preview, project category, title, concise description, and a link to its case study.
+
+Use a responsive grid with carefully considered aspect ratios.
+
+Avoid identical cards where a more editorial presentation would improve the result.
+
+## Project details
+
+Clicking a project must open its dedicated case study.
+
+An external project link should only be shown when an actual URL is available.
+
+## Final CTA
+
+Invite potential clients to create their own project.
+
+---
+
+# 9. PAGE FIVE: INDIVIDUAL CASE STUDY — `/work/[slug]`
+
+This page must demonstrate the agency's ability to think strategically, not simply show screenshots.
+
+Include:
+
+### Project introduction
+
+- Project name.
+- Industry.
+- Project type.
+- Scope.
+- Technologies used.
+- Project preview.
+
+### The challenge
+
+Describe the actual problem or opportunity.
+
+### The strategy
+
+Explain the research, information architecture, user experience decisions, and technical approach.
+
+### Design exploration
+
+Show available design concepts, UI decisions, typography, layout systems, and component patterns.
+
+### Engineering implementation
+
+Explain relevant architectural choices, responsiveness, state management, integrations, accessibility, and performance techniques.
+
+### Final result
+
+Present large visuals, responsive previews, interactive demonstrations where practical, and verified outcomes if available.
+
+### Lessons and next steps
+
+Explain meaningful engineering decisions and potential future improvements.
+
+### Related work
+
+Show relevant projects.
+
+### CTA
+
+"Have a similar challenge? Let's discuss your project."
+
+Only use verified project information. If demonstration content is necessary, label it clearly.
+
+---
+
+# 10. PAGE SIX: ABOUT — `/about`
+
+Create a credible and distinctive company story.
+
+## Hero
+
+Headline:
+
+"WE CARE ABOUT HOW THE WEB IS BUILT."
+
+Communicate the agency's philosophy and commitment to excellent digital products.
+
+## Mission and vision
+
+Explain why the agency exists and the type of work it wants to deliver.
+
+Avoid generic corporate mission statements.
+
+## Principles
+
+Present the principles guiding the work:
+
+- Clarity before complexity.
+- Design with purpose.
+- Engineering with discipline.
+- Performance as a feature.
+- Accessibility by default.
+- Continuous improvement.
+
+## Team or founder
+
+Use genuine founder or team information, photographs, biographies, and professional experience if provided.
+
+If the agency is founder-led, present that honestly rather than fabricating a large team.
+
+## Technical philosophy
+
+Explain the approach to reusable components, maintainable code, testing, performance, accessibility, and long-term scalability.
+
+## Final CTA
+
+Invite visitors to work with the agency.
+
+---
+
+# 11. PAGE SEVEN: PROCESS — `/process`
+
+Create a dedicated project journey page.
+
+Show the complete process from first contact to launch and ongoing support.
+
+For each stage, explain:
+
+- Purpose.
+- Activities.
+- Deliverables.
+- Client responsibilities.
+- Review and approval points.
+- Relevant risks and dependencies.
+
+Include the following stages:
+
+1. Discovery and Requirements.
+2. Strategy and Planning.
+3. Information Architecture.
+4. UI/UX Design.
+5. Development.
+6. Content Integration.
+7. Quality Assurance.
+8. Deployment.
+9. Monitoring and Maintenance.
+
+Use an interactive timeline, process map, or editorial layout.
+
+Clearly explain that timelines depend on project scope, feedback, content readiness, and integrations.
+
+---
+
+# 12. PAGE EIGHT: PRICING — `/pricing`
+
+Build a transparent, premium pricing page without fabricating exact prices.
+
+If the agency has not supplied real pricing, present engagement models and explain that projects are quoted individually.
+
+Include possible categories:
+
+- Starter Business Website.
+- Custom Business Website.
+- E-commerce Development.
+- Custom Web Application.
+- Ongoing Maintenance.
+
+For each category, show:
+
+- Ideal use case.
+- Typical scope.
+- Potential deliverables.
+- Main factors affecting cost.
+- Optional integrations.
+- CTA to request a tailored quote.
+
+Clearly distinguish optional features from included deliverables.
+
+Include FAQs covering payment milestones, scope changes, maintenance, hosting, domains, and third-party service costs.
+
+Do not invent guarantees, contractual terms, or prices.
+
+Make the page useful to both smaller businesses and more complex projects.
+
+---
+
+# 13. PAGE NINE: BLOG / INSIGHTS — `/blog`
+
+Create an editorial-style technical publication.
+
+## Hero
+
+Headline:
+
+"THOUGHTFUL PERSPECTIVES ON DESIGN, DEVELOPMENT, AND DIGITAL GROWTH."
+
+## Featured article
+
+Display one prominent article with an image, category, headline, excerpt, author, and publication date.
+
+Use real publication metadata when available.
+
+## Article directory
+
+Include category filters such as:
+
+- Frontend Engineering.
+- UI/UX Design.
+- Performance.
+- SEO.
+- E-commerce.
+- Business Technology.
+
+Add a search field if enough articles exist to justify it.
+
+## Article cards
+
+Each card should include a title, short excerpt, category, date, reading time when calculated, and a link to the article.
+
+Do not populate the blog with meaningless repeated placeholder text.
+
+Use a typed content source or a CMS when appropriate.
+
+---
+
+# 14. PAGE TEN: INDIVIDUAL ARTICLE — `/blog/[slug]`
+
+Build an accessible, readable article layout.
+
+Include:
+
+- Breadcrumb navigation.
+- Category.
+- Article title.
+- Excerpt.
+- Author and publication date when known.
+- Reading time calculated from the article content.
+- Table of contents for sufficiently long articles.
+- Properly formatted headings.
+- Code blocks with syntax highlighting when relevant.
+- Images with descriptive alternative text.
+- Related articles.
+- Share links where useful.
+- A final agency CTA.
+
+Use semantic HTML and a comfortable reading width.
+
+Generate article-specific metadata and canonical URLs.
+
+Do not fabricate author identities, publication dates, or references.
+
+---
+
+# 15. PAGE ELEVEN: CONTACT — `/contact`
+
+Design a polished contact page that makes getting in touch straightforward.
+
+## Introduction
+
+Headline:
+
+"LET'S TALK ABOUT WHAT YOU WANT TO BUILD."
+
+Explain what happens after an inquiry is submitted.
+
+## Contact information
+
+Display only real, supplied contact details.
+
+Include email, business location, telephone, or social links only when available.
+
+## Contact form
+
+Include:
+
+- Full Name.
+- Email Address.
+- Company or Business Name (optional).
+- Project Type.
+- Estimated Budget (optional).
+- Desired Timeline (optional).
+- Project Description.
+- Consent to the privacy policy where appropriate.
+
+Provide:
+
+- Client-side validation.
+- Server-side validation.
+- Clear required-field indicators.
+- Accessible error messages.
+- Loading, success, and failure states.
+- Protection against spam and abuse.
+- Secure server-side submission handling.
+
+If no backend integration exists, clearly document the missing integration and provide a functional alternative rather than displaying a fake success message.
+
+Do not expose email credentials or API keys.
+
+---
+
+# 16. PAGE TWELVE: PROJECT INTAKE — `/get-started`
+
+Create a dedicated multi-step project questionnaire.
+
+The goal is to collect enough information to understand a prospective client's requirements without overwhelming them.
+
+### Step 1: Project type
+
+Allow users to select one or more relevant categories.
+
+### Step 2: Business overview
+
+Collect business name, industry, target audience, and the main business objective.
+
+### Step 3: Project scope
+
+Ask about required pages, major features, integrations, content readiness, and any existing website.
+
+### Step 4: Budget and timeline
+
+Collect optional budget and timeline ranges, making it clear that these are planning estimates.
+
+### Step 5: Contact details
+
+Collect the user's name, email, and optional additional contact information.
+
+### Step 6: Review and submit
+
+Display a clear summary that the user can review and edit before submission.
+
+Implement:
+
+- Progress indicators.
+- Previous and next controls.
+- Step-specific validation.
+- Preservation of entered data while navigating.
+- Accessible keyboard interactions.
+- Mobile-friendly form layouts.
+- Clear submission states.
+
+Use secure server-side processing if a backend is available.
+
+Do not persist sensitive project information in browser storage unnecessarily.
+
+After successful submission, show a genuine confirmation screen.
+
+---
+
+# 17. PAGE THIRTEEN: PRIVACY POLICY — `/privacy`
+
+Create a professional privacy-policy page with a readable document layout.
+
+Include appropriate sections covering:
+
+- Information collected.
+- Information submitted through forms.
+- Purpose of processing.
+- Third-party services.
+- Cookies and analytics where applicable.
+- Data retention.
+- Security measures.
+- User rights and available contact channels.
+
+The final policy must reflect the actual technologies, analytics tools, forms, and integrations used by the website.
+
+Do not claim compliance with specific legal frameworks without evaluating the actual requirements.
+
+Treat this as a document requiring appropriate legal review before production.
+
+---
+
+# 18. PAGE FOURTEEN: TERMS OF SERVICE — `/terms`
+
+Create a structured terms page covering applicable topics such as:
+
+- Website use.
+- Service descriptions.
+- Proposals and project scope.
+- Payments and deliverables.
+- Intellectual property.
+- Third-party services.
+- Maintenance and support.
+- Limitations and responsibilities.
+- Contact information.
+
+Do not invent binding commercial terms or present unreviewed template language as legal advice.
+
+Ensure that the final terms reflect the agency's actual business model and contracts.
+
+---
+
+# 19. PAGE FIFTEEN: CUSTOM 404 PAGE
+
+Create a distinctive error page consistent with the brand.
+
+Use a large typographic "404", a restrained visual experiment, and a short explanation.
+
+Provide working links to:
+
+- Home.
+- Services.
+- Portfolio.
+- Contact.
+
+Avoid a dead-end error screen.
+
+---
+
+# 20. PREMIUM MOTION DESIGN SYSTEM
+
+Motion must reinforce the brand rather than distract from the content.
+
+Create a consistent motion language across the entire application.
+
+## Page transitions
+
+Use subtle transitions between routes where practical and compatible with Next.js navigation.
+
+Avoid transition systems that break browser navigation, accessibility, or page loading.
+
+## Scroll reveals
+
+Use restrained viewport-based reveals for selected content sections.
+
+Avoid hiding essential content indefinitely when JavaScript fails or animations do not execute.
+
+## Hover interactions
+
+Design polished hover states for:
+
+- Buttons.
+- Navigation links.
+- Project previews.
+- Service rows.
+- Cards.
+- Interactive diagrams.
+- Footer links.
+
+Examples include border transitions, small directional movement, image scaling, arrow movement, and subtle color inversion.
+
+## Cursor effects
+
+Use custom cursor effects only when they meaningfully improve the desktop experience.
+
+Never make the custom cursor the only way to interact with an element.
+
+Disable unnecessary cursor effects on touch devices.
+
+## Parallax and perspective
+
+Use restrained parallax or perspective effects for selected hero visuals and project previews.
+
+Respect reduced-motion preferences.
+
+## Hairline separators
+
+Use the installed hairline utility where appropriate to create precise boundaries between sections, project cards, technical panels, and editorial layouts.
+
+Do not add decorative lines everywhere.
+
+## Performance requirements for motion
+
+- Prefer transform and opacity animations.
+- Avoid unnecessary layout-triggering animation.
+- Do not animate every element.
+- Prevent cumulative layout shifts.
+- Clean up event listeners and animation resources.
+- Avoid scroll listeners that execute expensive calculations continuously.
+- Use GPU-intensive effects selectively.
+- Ensure the site remains usable on lower-powered mobile devices.
+
+---
+
+# 21. RESPONSIVE DESIGN REQUIREMENTS
+
+Design and test the website across:
+
+- Small mobile phones.
+- Large mobile phones.
+- Tablets.
+- Laptops.
+- Standard desktop monitors.
+- Large desktop displays.
+
+Do not simply shrink the desktop layout.
+
+Adapt content hierarchy, navigation, typography, spacing, images, and interaction patterns to each viewport.
+
+Ensure:
+
+- No horizontal overflow.
+- No clipped headlines.
+- No overlapping buttons.
+- No broken card layouts.
+- No inaccessible mobile menus.
+- No oversized images that damage performance.
+- No tiny interactive targets.
+- No unreadable text.
+- No hover-only functionality on touch devices.
+
+Pay particular attention to the hero, service layouts, project gallery, interactive showcase, forms, and footer.
+
+---
+
+# 22. PERFORMANCE, SEO, AND ACCESSIBILITY
+
+The website must be visually impressive and technically sound.
+
+## Performance
+
+- Use Next.js image optimization.
+- Provide explicit image dimensions or aspect ratios.
+- Use responsive image sizing.
+- Lazy-load non-critical images.
+- Prioritize only genuinely important above-the-fold assets.
+- Avoid unnecessarily large client-side bundles.
+- Prefer Server Components for static content.
+- Load third-party scripts only when needed.
+- Minimize unnecessary dependencies.
+- Use efficient font loading.
+- Avoid layout shifts.
+- Measure real performance instead of assuming that the website is fast.
+
+Target strong Core Web Vitals and aim for Lighthouse scores of 90+ in Performance, Accessibility, Best Practices, and SEO where feasible. Treat scores as measured targets, not guaranteed results.
+
+## SEO
+
+Implement:
+
+- Page-specific titles and descriptions.
+- Canonical URLs.
+- Open Graph metadata.
+- Social sharing metadata.
+- A valid sitemap.
+- A robots.txt file.
+- Semantic heading hierarchy.
+- Descriptive image alt text.
+- Clean, meaningful URLs.
+- Internal linking.
+- Appropriate structured data when justified.
+- Search-engine-friendly rendering.
+
+Do not generate fake business information or misleading structured data.
+
+## Accessibility
+
+Follow WCAG 2.2 AA principles where applicable.
+
+Implement:
+
+- Semantic HTML.
+- Keyboard navigation.
+- Visible focus indicators.
+- Accessible form labels.
+- Sufficient color contrast.
+- Appropriate ARIA attributes.
+- Correct dialog and accordion behavior.
+- Reduced-motion support.
+- Screen-reader-friendly navigation.
+- Meaningful alternative text.
+- Accessible error and success messages.
+
+---
+
+# 23. FUNCTIONALITY AND QUALITY ASSURANCE
+
+Every visible interactive element must work.
+
+This includes:
+
+- Navigation links.
+- Mobile menus.
+- Dropdowns.
+- Buttons.
+- Project filters.
+- Service links.
+- Case study links.
+- Accordions.
+- Interactive tabs.
+- Search fields when present.
+- Contact forms.
+- Multi-step project questionnaires.
+- Breadcrumbs.
+- Pagination when applicable.
+- Social links.
+- Footer navigation.
+- Privacy and terms links.
+- Custom error-page navigation.
+
+Do not use `href="#"` as a substitute for implementing a destination.
+
+Do not create fake interactive controls.
+
+Do not simulate backend functionality with misleading success messages.
+
+Implement sensible loading, empty, error, and success states.
+
+Test all routes and interactions before considering the work complete.
+
+---
+
+# 24. CONTENT AND BRAND VOICE
+
+Use polished, confident, concise English throughout the website.
+
+The tone should be intelligent, direct, modern, and professional without sounding exaggerated or robotic.
+
+Avoid generic phrases such as:
+
+- "We are passionate about technology."
+- "We create innovative solutions for everyone."
+- "Your success is our success."
+
+Replace vague claims with specific explanations of the work, decisions, deliverables, and business value.
+
+Write distinct content for every page and service.
+
+Use realistic demonstration content when necessary, but never present invented clients, testimonials, certifications, awards, or business results as facts.
+
+Keep the brand name configurable so it can be replaced with the final company name without rewriting the application.
+
+If the final brand name is not provided, use a neutral placeholder that is easy to replace.
+
+---
+
+# 25. SUGGESTED PROJECT STRUCTURE
+
+Use a clean and scalable architecture similar to the following, adapting it to the actual project:
+
+```text
+src/
+  app/
+    layout.tsx
+    page.tsx
+    globals.css
+    not-found.tsx
+
+    services/
+      page.tsx
+      [slug]/
+        page.tsx
+
+    work/
+      page.tsx
+      [slug]/
+        page.tsx
+
+    about/
+      page.tsx
+
+    process/
+      page.tsx
+
+    pricing/
+      page.tsx
+
+    blog/
+      page.tsx
+      [slug]/
+        page.tsx
+
+    contact/
+      page.tsx
+
+    get-started/
+      page.tsx
+
+    privacy/
+      page.tsx
+
+    terms/
+      page.tsx
+
+    api/
+      contact/
+        route.ts
+      project-inquiry/
+        route.ts
+
+  components/
+    layout/
+      navbar.tsx
+      mobile-navigation.tsx
+      footer.tsx
+
+    ui/
+      button.tsx
+      section-heading.tsx
+      hairline.tsx
+      accordion.tsx
+      form-field.tsx
+
+    home/
+      hero.tsx
+      capabilities.tsx
+      featured-work.tsx
+      services-overview.tsx
+      why-us.tsx
+      technology-showcase.tsx
+      process-preview.tsx
+      faq.tsx
+      final-cta.tsx
+
+    work/
+      project-card.tsx
+      project-filters.tsx
+      case-study-sections.tsx
+
+    services/
+      service-card.tsx
+      service-details.tsx
+
+    forms/
+      contact-form.tsx
+      project-intake-form.tsx
+
+  data/
+    services.ts
+    projects.ts
+    articles.ts
+    navigation.ts
+    faqs.ts
+
+  lib/
+    seo.ts
+    validation.ts
+    utilities.ts
+
+  types/
+    service.ts
+    project.ts
+    article.ts
+```
+
+This is a suggested structure, not a requirement to duplicate every folder if the existing project already has a sound architecture.
+
+Keep the actual route files, data models, imports, and API contracts consistent.
+
+---
+
+# 26. FINAL EXECUTION INSTRUCTIONS
+
+Follow these instructions in order.
+
+### Phase 1 — Audit
+
+Inspect the current project, package.json, installed dependencies, routes, components, design system, and existing assets.
+
+Identify what can be reused and what needs to be implemented.
+
+Do not assume that dependencies, images, or integrations exist without checking.
+
+### Phase 2 — Establish the design system
+
+Define:
+
+- Brand colors.
+- Typography.
+- Spacing scale.
+- Layout grid.
+- Buttons.
+- Inputs.
+- Cards.
+- Borders and hairlines.
+- Motion conventions.
+- Responsive breakpoints.
+
+Establish these foundations before building individual pages.
+
+### Phase 3 — Build the shared foundation
+
+Implement the root layout, navigation, footer, reusable UI components, global styles, metadata utilities, and shared data models.
+
+Ensure that the foundational components are production-quality.
+
+### Phase 4 — Build the homepage
+
+Complete every homepage section with real layouts, responsive behavior, meaningful content, and polished interactions.
+
+Do not stop after the hero.
+
+### Phase 5 — Build all remaining pages
+
+Implement every required route and its dedicated content.
+
+Ensure that dynamic service, project, and article pages work with typed data and proper not-found handling.
+
+### Phase 6 — Implement real functionality
+
+Connect navigation, filters, tabs, forms, accordions, and all other interactive elements.
+
+Implement backend integrations when configured and clearly identify any external setup that remains necessary.
+
+### Phase 7 — Add motion and refinement
+
+Polish transitions, hover states, scroll effects, imagery, spacing, typography, and responsive layouts.
+
+Use the hairline library only according to its verified API.
+
+### Phase 8 — Validate the complete website
+
+Run the available lint, type-check, build, and test commands.
+
+Fix errors rather than ignoring or hiding them.
+
+Check:
+
+- Every required route.
+- All navigation destinations.
+- Mobile and desktop layouts.
+- Form validation.
+- Empty and error states.
+- Accessibility.
+- Broken images.
+- Missing dependencies.
+- Console errors.
+- SEO metadata.
+- Performance issues.
+- Reduced-motion behavior.
+
+### Phase 9 — Final delivery
+
+Provide a concise completion report containing:
+
+1. The pages and sections implemented.
+2. The shared components created.
+3. The dependencies installed and their purpose.
+4. The functionality implemented.
+5. The validation commands executed and their actual results.
+6. Any external configuration still required.
+7. Any features that remain incomplete.
+
+Never claim that a build, test, integration, or deployment succeeded unless it was actually verified.
+
+## FINAL QUALITY STANDARD
+
+The final website must feel like a complete, custom-built digital agency platform rather than a tutorial project or a generic template.
+
+It must combine distinctive art direction, an exceptionally polished homepage, genuinely useful internal pages, functional interactions, clean engineering, responsive layouts, credible content, and measurable performance.
+
+**Prioritize craftsmanship over unnecessary complexity. Every pixel, animation, component, interaction, and line of content must serve the brand, the user, or the business objective.**
+
+Begin by auditing the existing project and establishing the design system. Then implement the website systematically, page by page, without skipping required sections or replacing real functionality with placeholders.
