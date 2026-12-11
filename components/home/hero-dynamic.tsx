@@ -533,7 +533,7 @@ export function HeroDynamic() {
                       }
                       transition={{
                         duration: 0.48,
-                        delay: idx < 5 ? 0.68 + idx * 0.11 : 0.68,
+                        delay: 0.68 + (idx % 5) * 0.11,
                         ease: EASE_CURVE,
                       }}
                     >
@@ -582,9 +582,10 @@ export function HeroDynamic() {
               {/* COLUMN 2 */}
               <div className="relative h-full overflow-hidden">
                 <motion.div
+                  initial={shouldReduceMotion ? { y: '0%' } : { y: '-50%' }}
                   animate={
                     shouldReduceMotion || !isHeroVisible
-                      ? { y: '0%' }
+                      ? { y: '-50%' }
                       : { y: ['-50%', '0%'] }
                   }
                   transition={
@@ -613,7 +614,7 @@ export function HeroDynamic() {
                       }
                       transition={{
                         duration: 0.48,
-                        delay: idx < 5 ? 0.74 + idx * 0.115 : 0.74,
+                        delay: 0.74 + (idx % 5) * 0.115,
                         ease: EASE_CURVE,
                       }}
                     >

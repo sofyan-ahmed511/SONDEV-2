@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useId, useRef } from 'react';
+import React, { useEffect, useId } from 'react';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
@@ -21,66 +21,44 @@ export function IntroExperience() {
   const { t, isRtl } = useApp();
   const maskId = useId();
   const gradId = useId();
-  const timersRef = useRef<number[]>([]);
-
-  const clearTimers = () => {
-    for (const id of timersRef.current) {
-      window.clearTimeout(id);
-    }
-    timersRef.current = [];
-  };
-
   // Ensure intro never traps non-home internal navigation
   useEffect(() => {
     if (pathname !== '/' && (phase === 'active' || phase === 'transitioning')) {
-      clearTimers();
       completeIntroImmediately();
     }
   }, [pathname, phase]);
 
   // Orchestrate unhurried Intro -> Expanding Portal Transition -> Distinct Staggered Hero Reveal
   useEffect(() => {
-    if (pathname !== '/') return;
+    if (pathname !== '/') return undefined;
 
     document.documentElement.removeAttribute('data-intro');
 
     if (phase === 'active') {
-      clearTimers();
-
-      // Allow full graceful logo construction + wordmark appreciation (~2.75s)
       const transitionTimer = window.setTimeout(() => {
         setIntroPhase('transitioning');
-      }, 2750);
+      }, 2650);
+      return () => window.clearTimeout(transitionTimer);
+    }
 
-      // Once expanding portal clears viewport (~0.75s), begin distinct Hero content cascade
+    if (phase === 'transitioning') {
       const heroRevealTimer = window.setTimeout(() => {
         setIntroPhase('hero-reveal');
-      }, 3500);
-
-      // Final settle once all 7 Hero stages finish cascading
-      const settleTimer = window.setTimeout(() => {
-        setIntroPhase('complete');
-      }, 5150);
-
-      timersRef.current = [transitionTimer, heroRevealTimer, settleTimer];
-      return clearTimers;
+      }, 780);
+      return () => window.clearTimeout(heroRevealTimer);
     }
 
     if (phase === 'hero-reveal') {
-      clearTimers();
       const settleTimer = window.setTimeout(() => {
         setIntroPhase('complete');
-      }, 1650);
-
-      timersRef.current = [settleTimer];
-      return clearTimers;
+      }, 1700);
+      return () => window.clearTimeout(settleTimer);
     }
 
     return undefined;
   }, [phase, pathname]);
 
   const handleSkip = () => {
-    clearTimers();
     skipIntroToHero();
   };
 
