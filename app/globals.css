@@ -70,7 +70,6 @@
       radial-gradient(ellipse 85% 60% at 88% 8%, rgba(186, 220, 255, 0.55) 0%, transparent 65%),
       radial-gradient(ellipse 70% 55% at 15% 85%, rgba(207, 229, 255, 0.55) 0%, transparent 70%),
       linear-gradient(135deg, #F8FBFF 0%, #EFF6FF 48%, #E3EFFE 100%);
-    background-attachment: fixed;
     color: #0B1324;
     overflow-x: hidden;
     font-family: var(--font-jakarta), var(--font-alexandria), system-ui, sans-serif;
@@ -196,15 +195,25 @@
   box-shadow: 0 12px 35px -6px rgba(14, 165, 233, 0.32);
 }
 
-/* Marquee animation */
+/* GPU Compositor Marquee Animations */
 @keyframes marquee {
-  0% { transform: translateX(0%); }
-  100% { transform: translateX(-50%); }
+  0% { transform: translate3d(0%, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
 }
 
 @keyframes marquee-rtl {
-  0% { transform: translateX(0%); }
-  100% { transform: translateX(50%); }
+  0% { transform: translate3d(0%, 0, 0); }
+  100% { transform: translate3d(50%, 0, 0); }
+}
+
+@keyframes marquee-vertical-up {
+  0% { transform: translate3d(0, 0%, 0); }
+  100% { transform: translate3d(0, -50%, 0); }
+}
+
+@keyframes marquee-vertical-down {
+  0% { transform: translate3d(0, -50%, 0); }
+  100% { transform: translate3d(0, 0%, 0); }
 }
 
 .animate-marquee {
@@ -221,6 +230,22 @@
   animation-play-state: paused;
 }
 
+.animate-hero-up {
+  animation: marquee-vertical-up 34s linear infinite;
+}
+
+.animate-hero-down {
+  animation: marquee-vertical-down 38s linear infinite;
+}
+
+.animate-footer-marquee {
+  animation: marquee 34s linear infinite;
+}
+
+.animate-marquee-paused {
+  animation-play-state: paused !important;
+}
+
 /* Respect user reduced-motion accessibility preference */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -228,6 +253,9 @@
   }
 
   .animate-marquee,
+  .animate-hero-up,
+  .animate-hero-down,
+  .animate-footer-marquee,
   .animate-ping,
   .animate-pulse {
     animation: none !important;

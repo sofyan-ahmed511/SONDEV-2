@@ -479,8 +479,14 @@ export function CareersPortalClient() {
           id="apply-form-section"
           className="scroll-mt-28 w-full rounded-3xl bg-white/95 border border-[#CFE0FA] p-6 sm:p-10 lg:p-14 shadow-[0_20px_60px_rgba(0,102,255,0.1)] relative overflow-hidden"
         >
-          <div className="absolute -top-20 -right-20 w-[420px] h-[420px] bg-[#0EA5E9]/12 rounded-full blur-[120px] pointer-events-none" />
-          <div className="absolute -bottom-24 -left-24 w-[380px] h-[380px] bg-[#0066FF]/8 rounded-full blur-[120px] pointer-events-none" />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              backgroundImage:
+                'radial-gradient(ellipse 36% 36% at 95% 5%, rgba(14,165,233,0.12) 0%, transparent 72%), radial-gradient(ellipse 34% 34% at 5% 95%, rgba(0,102,255,0.08) 0%, transparent 72%)',
+            }}
+          />
 
           <div className="w-full mb-10 relative z-10 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 border-b border-[#E6F0FD] pb-8">
             <div className="space-y-2 flex-1">

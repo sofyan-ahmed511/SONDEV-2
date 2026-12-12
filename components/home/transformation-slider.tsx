@@ -355,8 +355,8 @@ export function TransformationSlider() {
                         </div>
                         <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
                           <div
-                            className="h-full rounded-full bg-slate-400 transition-all duration-500"
-                            style={{ width: `${row.legacyPct}%` }}
+                            className="h-full w-full rounded-full bg-slate-400 origin-left rtl:origin-right transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                            style={{ transform: `scaleX(${row.legacyPct / 100})` }}
                           />
                         </div>
                       </div>
@@ -368,8 +368,8 @@ export function TransformationSlider() {
                         </div>
                         <div className="h-2 w-full rounded-full bg-[#EFF6FF] overflow-hidden">
                           <div
-                            className="h-full rounded-full bg-gradient-to-r from-[#0EA5E9] to-[#3563FF] transition-all duration-500"
-                            style={{ width: `${row.sondevPct}%` }}
+                            className="h-full w-full rounded-full bg-gradient-to-r from-[#0EA5E9] to-[#3563FF] origin-left rtl:origin-right transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                            style={{ transform: `scaleX(${row.sondevPct / 100})` }}
                           />
                         </div>
                       </div>

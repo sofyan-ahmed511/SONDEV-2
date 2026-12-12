@@ -14,60 +14,73 @@ interface AnimatedCounterProps {
   className?: string;
 }
 
+function formatCounterValue(val: number, decimals: number): string {
+  return decimals > 0 ? val.toFixed(decimals) : Math.round(val).toString();
+}
+
 function AnimatedCounter({
   target,
-  duration = 1.6,
+  duration = 1.45,
   decimals = 0,
   prefix = '',
   suffix = '',
   className = '',
 }: AnimatedCounterProps) {
-  const [count, setCount] = useState(0);
-  const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: true, amount: 0.2 });
-  const prefersReducedMotion = useReducedMotion();
+  const containerRef = useRef<HTMLSpanElement>(null);
+  const valueRef = useRef<HTMLSpanElement>(null);
+  const isInView = useInView(containerRef, { once: true, amount: 0.2 });
+  const prefersReducedMotion = Boolean(useReducedMotion());
+  const hasAnimatedRef = useRef(false);
 
   useEffect(() => {
-    if (!isInView || prefersReducedMotion) return;
+    const el = valueRef.current;
+    if (!el) return;
+
+    if (prefersReducedMotion) {
+      el.textContent = formatCounterValue(target, decimals);
+      return;
+    }
+
+    if (!isInView || hasAnimatedRef.current) return;
+    hasAnimatedRef.current = true;
 
     let startTime: number | null = null;
-    let animationFrameId: number;
+    let animationFrameId = 0;
 
-    const easeOutExpo = (x: number): number => {
-      return x === 1 ? 1 : 1 - Math.pow(2, -10 * x);
-    };
+    const easeOutExpo = (x: number): number =>
+      x >= 1 ? 1 : 1 - Math.pow(2, -10 * x);
 
     const animateCount = (timestamp: number) => {
-      if (!startTime) startTime = timestamp;
+      if (startTime === null) startTime = timestamp;
       const elapsed = (timestamp - startTime) / 1000;
       const progress = Math.min(elapsed / duration, 1);
-      const easedProgress = easeOutExpo(progress);
+      const currentVal = easeOutExpo(progress) * target;
 
-      const currentVal = easedProgress * target;
-      setCount(currentVal);
+      el.textContent = formatCounterValue(currentVal, decimals);
 
       if (progress < 1) {
-        animationFrameId = requestAnimationFrame(animateCount);
+        animationFrameId = window.requestAnimationFrame(animateCount);
       } else {
-        setCount(target);
+        el.textContent = formatCounterValue(target, decimals);
       }
     };
 
-    animationFrameId = requestAnimationFrame(animateCount);
+    el.textContent = formatCounterValue(0, decimals);
+    animationFrameId = window.requestAnimationFrame(animateCount);
 
     return () => {
-      if (animationFrameId) cancelAnimationFrame(animationFrameId);
+      if (animationFrameId) window.cancelAnimationFrame(animationFrameId);
     };
-  }, [isInView, target, duration, prefersReducedMotion]);
-
-  const displayedCount = prefersReducedMotion ? target : count;
-  const formattedNumber =
-    decimals > 0 ? displayedCount.toFixed(decimals) : Math.round(displayedCount).toString();
+  }, [isInView, target, duration, decimals, prefersReducedMotion]);
 
   return (
-    <span ref={ref} className={className}>
+    <span
+      ref={containerRef}
+      aria-label={`${prefix}${formatCounterValue(target, decimals)}${suffix}`}
+      className={`tabular-nums inline-flex items-baseline ${className}`}
+    >
       {prefix}
-      <span>{formattedNumber}</span>
+      <span ref={valueRef}>{formatCounterValue(target, decimals)}</span>
       {suffix}
     </span>
   );

@@ -137,24 +137,36 @@ export function EffectivenessChart() {
                     onClick={() => setActiveItem(idx)}
                     className="flex-1 flex flex-col items-center h-full justify-end cursor-pointer group bg-transparent border-0 p-0 text-center"
                   >
-                    <motion.div
-                      initial={prefersReducedMotion ? { height: `${item.percentage}%` } : { height: 0 }}
-                      whileInView={{ height: `${item.percentage}%` }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                      className={`w-full max-w-[48px] rounded-full transition-all duration-300 relative flex items-start justify-center pt-2 ${
-                        isSelected
-                          ? 'ring-4 ring-[#0EA5E9]/30 shadow-lg shadow-[#3563FF]/30'
-                          : 'opacity-70 group-hover:opacity-100'
-                      }`}
-                      style={{
-                        background: isSelected
-                          ? 'linear-gradient(to top, #3563FF, #38BDF8)'
-                          : 'linear-gradient(to top, rgba(148, 163, 184, 0.25), rgba(148, 163, 184, 0.5))',
-                      }}
-                    >
-                      <span className="w-3.5 h-3.5 rounded-full bg-white shadow-sm block" />
-                    </motion.div>
+                    <div className="w-full max-w-[48px] flex-1 flex items-end justify-center">
+                      <div
+                        className="w-full flex items-end"
+                        style={{ height: `${item.percentage}%` }}
+                      >
+                        <motion.div
+                          initial={prefersReducedMotion ? { scaleY: 1 } : { scaleY: 0 }}
+                          whileInView={{ scaleY: 1 }}
+                          viewport={{ once: true, amount: 0.25 }}
+                          transition={{
+                            duration: 0.5,
+                            delay: idx * 0.05,
+                            ease: [0.16, 1, 0.3, 1],
+                          }}
+                          style={{
+                            transformOrigin: 'bottom',
+                            background: isSelected
+                              ? 'linear-gradient(to top, #3563FF, #38BDF8)'
+                              : 'linear-gradient(to top, rgba(148, 163, 184, 0.25), rgba(148, 163, 184, 0.5))',
+                          }}
+                          className={`w-full h-full rounded-full transition-[transform,opacity,box-shadow] duration-200 relative flex items-start justify-center pt-2 ${
+                            isSelected
+                              ? 'ring-4 ring-[#0EA5E9]/30 shadow-lg shadow-[#3563FF]/30 opacity-100'
+                              : 'opacity-75 group-hover:opacity-100'
+                          }`}
+                        >
+                          <span className="w-3.5 h-3.5 rounded-full bg-white shadow-sm block" />
+                        </motion.div>
+                      </div>
+                    </div>
 
                     <span className="text-[10px] sm:text-xs font-mono text-slate-500 mt-4 truncate max-w-[60px] text-center group-hover:text-[#3563FF] transition-colors">
                       {item.labelEn.split(' ')[0]}

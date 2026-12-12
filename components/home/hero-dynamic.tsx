@@ -1,11 +1,11 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useApp } from '@/lib/app-context';
 import { useIntroPhase } from '@/lib/intro-store';
-import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { motion, AnimatePresence, useInView, useReducedMotion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 
 const EASE_CURVE = [0.16, 1, 0.3, 1] as const;
@@ -14,12 +14,26 @@ export function HeroDynamic() {
   const { t, isRtl } = useApp();
   const introPhase = useIntroPhase();
   const shouldReduceMotion = Boolean(useReducedMotion());
+  const carouselRef = useRef<HTMLDivElement>(null);
+  const isCarouselInView = useInView(carouselRef, { amount: 0.02 });
+  const [isTabVisible, setIsTabVisible] = useState(true);
+
+  useEffect(() => {
+    const syncVisibility = () => {
+      setIsTabVisible(document.visibilityState === 'visible');
+    };
+    syncVisibility();
+    document.addEventListener('visibilitychange', syncVisibility);
+    return () => document.removeEventListener('visibilitychange', syncVisibility);
+  }, []);
 
   // Stage 01 background activates smoothly as the intro portal opens;
   // Stages 02-07 hold cleanly until intro finishes lifting, then cascade distinctly.
   const isBackgroundVisible = shouldReduceMotion || introPhase !== 'active';
   const isHeroVisible =
     shouldReduceMotion || introPhase === 'hero-reveal' || introPhase === 'complete';
+  const shouldAnimateCarousel =
+    !shouldReduceMotion && isHeroVisible && isCarouselInView && isTabVisible;
 
   const dynamicWordsEn = ['Ideas', 'Vision', 'Brands', 'Growth', 'Impact'];
   const dynamicWordsAr = ['أفكارك', 'رؤيتك', 'علامتك', 'طموحك', 'نموك'];
@@ -27,12 +41,12 @@ export function HeroDynamic() {
   const [wordIndex, setWordIndex] = useState(0);
 
   useEffect(() => {
-    if (shouldReduceMotion) return;
+    if (shouldReduceMotion || !isHeroVisible || !isCarouselInView || !isTabVisible) return;
     const timer = setInterval(() => {
       setWordIndex((prev) => (prev + 1) % dynamicWordsEn.length);
     }, 4500);
     return () => clearInterval(timer);
-  }, [dynamicWordsEn.length, shouldReduceMotion]);
+  }, [dynamicWordsEn.length, shouldReduceMotion, isHeroVisible, isCarouselInView, isTabVisible]);
 
   const currentWord = isRtl ? dynamicWordsAr[wordIndex] : dynamicWordsEn[wordIndex];
 
@@ -488,8 +502,9 @@ export function HeroDynamic() {
             </motion.div>
           </div>
 
-          {/* STAGE 06 — Portfolio Carousel (Progressive Card-by-Card Stagger Entrance) */}
+          {/* STAGE 06 — Portfolio Carousel (Progressive Card-by-Card Stagger Entrance + Off-Screen Pause) */}
           <div
+            ref={carouselRef}
             className="lg:col-span-6 min-w-0 w-full relative z-10 h-[430px] sm:h-[520px] lg:h-[600px] xl:h-[660px] overflow-hidden rounded-3xl"
             style={{
               maskImage:
@@ -501,22 +516,12 @@ export function HeroDynamic() {
             <div className="w-full h-full grid grid-cols-2 gap-3 sm:gap-4 lg:gap-5 px-0.5 sm:px-1">
               {/* COLUMN 1 */}
               <div className="relative h-full overflow-hidden">
-                <motion.div
-                  animate={
-                    shouldReduceMotion || !isHeroVisible
-                      ? { y: '0%' }
-                      : { y: ['0%', '-50%'] }
-                  }
-                  transition={
-                    shouldReduceMotion || !isHeroVisible
-                      ? undefined
-                      : {
-                          repeat: Infinity,
-                          duration: 34,
-                          ease: 'linear',
-                        }
-                  }
-                  className="flex flex-col gap-3.5 sm:gap-5 will-change-transform"
+                <div
+                  className={`flex flex-col gap-3.5 sm:gap-5 ${
+                    shouldReduceMotion
+                      ? ''
+                      : `animate-hero-up ${shouldAnimateCarousel ? 'will-change-transform' : 'animate-marquee-paused'}`
+                  }`}
                 >
                   {[...column1Projects, ...column1Projects].map((proj, idx) => (
                     <motion.div
@@ -576,28 +581,17 @@ export function HeroDynamic() {
                       </Link>
                     </motion.div>
                   ))}
-                </motion.div>
+                </div>
               </div>
 
               {/* COLUMN 2 */}
               <div className="relative h-full overflow-hidden">
-                <motion.div
-                  initial={shouldReduceMotion ? { y: '0%' } : { y: '-50%' }}
-                  animate={
-                    shouldReduceMotion || !isHeroVisible
-                      ? { y: '-50%' }
-                      : { y: ['-50%', '0%'] }
-                  }
-                  transition={
-                    shouldReduceMotion || !isHeroVisible
-                      ? undefined
-                      : {
-                          repeat: Infinity,
-                          duration: 38,
-                          ease: 'linear',
-                        }
-                  }
-                  className="flex flex-col gap-3.5 sm:gap-5 will-change-transform"
+                <div
+                  className={`flex flex-col gap-3.5 sm:gap-5 ${
+                    shouldReduceMotion
+                      ? ''
+                      : `animate-hero-down ${shouldAnimateCarousel ? 'will-change-transform' : 'animate-marquee-paused'}`
+                  }`}
                 >
                   {[...column2Projects, ...column2Projects].map((proj, idx) => (
                     <motion.div
@@ -657,7 +651,7 @@ export function HeroDynamic() {
                       </Link>
                     </motion.div>
                   ))}
-                </motion.div>
+                </div>
               </div>
             </div>
           </div>

@@ -1,9 +1,9 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'motion/react';
+import { useInView, useReducedMotion } from 'motion/react';
 import { Check, Loader2 } from 'lucide-react';
 import { useApp } from '@/lib/app-context';
 import {
@@ -61,7 +61,21 @@ const FOOTER_SHOWCASE_PROJECTS: FooterProjectCard[] = [
 export function Footer() {
   const { t } = useApp();
   const shouldReduceMotion = Boolean(useReducedMotion());
+  const footerCarouselRef = useRef<HTMLDivElement>(null);
+  const isFooterCarouselInView = useInView(footerCarouselRef, { amount: 0.02 });
+  const [isTabVisible, setIsTabVisible] = useState(true);
   const currentYear = new Date().getFullYear();
+
+  useEffect(() => {
+    const syncVisibility = () => {
+      setIsTabVisible(document.visibilityState === 'visible');
+    };
+    syncVisibility();
+    document.addEventListener('visibilitychange', syncVisibility);
+    return () => document.removeEventListener('visibilitychange', syncVisibility);
+  }, []);
+
+  const isCarouselAnimating = !shouldReduceMotion && isFooterCarouselInView && isTabVisible;
 
   const [auditUrl, setAuditUrl] = useState('');
   const [auditLoading, setAuditLoading] = useState(false);
@@ -174,8 +188,8 @@ export function Footer() {
 
           {/* RIGHT COLUMN — HERO-STYLE HORIZONTAL FADE CAROUSEL + FORM + NAVIGATION */}
           <div className="lg:col-span-7 flex flex-col justify-between gap-8 lg:gap-10 min-w-0">
-            {/* TOP: HORIZONTAL CONTINUOUS CAROUSEL WITH EXACT HERO EDGE-FADE MASK */}
-            <div className="w-full min-w-0">
+            {/* TOP: HORIZONTAL CONTINUOUS CAROUSEL WITH EXACT HERO EDGE-FADE MASK (Off-Screen Paused) */}
+            <div ref={footerCarouselRef} className="w-full min-w-0">
               <div
                 dir="ltr"
                 className="relative w-full overflow-hidden py-1"
@@ -186,18 +200,12 @@ export function Footer() {
                     'linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%)',
                 }}
               >
-                <motion.div
-                  animate={shouldReduceMotion ? { x: '0%' } : { x: ['0%', '-50%'] }}
-                  transition={
+                <div
+                  className={`flex w-max items-stretch gap-4 sm:gap-5 ${
                     shouldReduceMotion
-                      ? undefined
-                      : {
-                          repeat: Infinity,
-                          duration: 34,
-                          ease: 'linear',
-                        }
-                  }
-                  className="flex w-max items-stretch gap-4 sm:gap-5 will-change-transform"
+                      ? ''
+                      : `animate-footer-marquee ${isCarouselAnimating ? 'will-change-transform' : 'animate-marquee-paused'}`
+                  }`}
                 >
                   {[...FOOTER_SHOWCASE_PROJECTS, ...FOOTER_SHOWCASE_PROJECTS].map(
                     (project, idx) => (
@@ -218,7 +226,7 @@ export function Footer() {
                       </Link>
                     )
                   )}
-                </motion.div>
+                </div>
               </div>
             </div>
 
@@ -342,6 +350,12 @@ export function Footer() {
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+            <Link
+              href="/showcase"
+              className="text-xs sm:text-sm text-slate-700 hover:text-[#3563FF] transition-colors whitespace-nowrap"
+            >
+              {t('3D Fly-Over', 'العرض الثلاثي الأبعاد')}
+            </Link>
             <Link
               href="/terms"
               className="text-xs sm:text-sm text-slate-700 hover:text-[#3563FF] transition-colors whitespace-nowrap"

@@ -27,10 +27,12 @@ export function CosmicCta() {
             opacity: isHovered ? 1 : 0,
           }}
           transition={{
-            duration: 0.9,
-            ease: [0.25, 1, 0.35, 1],
+            duration: 0.72,
+            ease: [0.16, 1, 0.3, 1],
           }}
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[3400px] h-[3400px] rounded-full bg-white pointer-events-none origin-center z-[1] will-change-transform shadow-[0_0_80px_rgba(53,99,255,0.08)]"
+          className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[220vw] h-[220vw] max-w-[2600px] max-h-[2600px] rounded-full bg-white pointer-events-none origin-center z-[1] ${
+            isHovered ? 'will-change-transform' : ''
+          }`}
         />
       )}
 

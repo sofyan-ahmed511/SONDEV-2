@@ -98,15 +98,26 @@ function ServiceDirectoryRow({
 export function ServicesMegaMenu({ t, isRtl, onNavigate }: ServicesMegaMenuProps) {
   const [activeServiceId, setActiveServiceId] = useState<string | null>(null);
   const shouldReduceMotion = Boolean(useReducedMotion());
+  const cachedRectRef = React.useRef<{ left: number; top: number } | null>(null);
 
   const mouseX = useMotionValue(420);
   const mouseY = useMotionValue(180);
   const pointerHighlight = useMotionTemplate`radial-gradient(300px circle at ${mouseX}px ${mouseY}px, rgba(53, 99, 255, 0.055), transparent 72%)`;
 
-  const handlePointerMove = useCallback(
+  const handlePointerEnter = useCallback(
     (e: React.PointerEvent<HTMLDivElement>) => {
       if (shouldReduceMotion) return;
       const rect = e.currentTarget.getBoundingClientRect();
+      cachedRectRef.current = { left: rect.left, top: rect.top };
+    },
+    [shouldReduceMotion]
+  );
+
+  const handlePointerMove = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>) => {
+      if (shouldReduceMotion) return;
+      const rect = cachedRectRef.current ?? e.currentTarget.getBoundingClientRect();
+      cachedRectRef.current = rect;
       mouseX.set(e.clientX - rect.left);
       mouseY.set(e.clientY - rect.top);
     },
@@ -133,10 +144,14 @@ export function ServicesMegaMenu({ t, isRtl, onNavigate }: ServicesMegaMenuProps
           ? { opacity: 0 }
           : { opacity: 0, y: -6, clipPath: 'inset(0% 0% 100% 0% round 22px)' }
       }
-      transition={shouldReduceMotion ? { duration: 0.14 } : { duration: 0.28, ease: MENU_EASE }}
+      transition={shouldReduceMotion ? { duration: 0.12 } : { duration: 0.22, ease: MENU_EASE }}
+      onPointerEnter={handlePointerEnter}
       onPointerMove={handlePointerMove}
-      onMouseLeave={() => setActiveServiceId(null)}
-      className="relative w-full max-w-[840px] mx-auto rounded-[22px] bg-white/98 backdrop-blur-xl border border-[#D8E6FA] shadow-[0_24px_60px_rgba(8,9,13,0.12),0_4px_18px_rgba(53,99,255,0.08)] p-5 sm:p-6 text-start overflow-hidden max-h-[calc(100vh-6.5rem)] overflow-y-auto"
+      onMouseLeave={() => {
+        cachedRectRef.current = null;
+        setActiveServiceId(null);
+      }}
+      className="relative w-full max-w-[840px] mx-auto rounded-[22px] bg-white/[0.98] backdrop-blur-md border border-[#D8E6FA] shadow-[0_24px_60px_rgba(8,9,13,0.12),0_4px_18px_rgba(53,99,255,0.08)] p-5 sm:p-6 text-start overflow-hidden max-h-[calc(100vh-6.5rem)] overflow-y-auto"
     >
       {/* Subtle Top Structural Accent Hairline */}
       <div
@@ -217,10 +232,13 @@ export function ServicesMegaMenu({ t, isRtl, onNavigate }: ServicesMegaMenuProps
             <rect width="100%" height="100%" fill="url(#sondevPrecisionGrid)" />
           </svg>
 
-          {/* Controlled Electric Blue Ambient Glow */}
+          {/* Controlled Electric Blue Ambient Glow (Zero runtime blur filter) */}
           <div
             aria-hidden="true"
-            className="absolute -bottom-12 -end-12 w-40 h-40 rounded-full bg-[#3563FF]/22 blur-2xl pointer-events-none"
+            className="absolute -bottom-12 -end-12 w-48 h-48 rounded-full pointer-events-none"
+            style={{
+              background: 'radial-gradient(circle, rgba(53,99,255,0.28) 0%, transparent 70%)',
+            }}
           />
 
           {/* 1. Top Identity Bar (Fixed Height) */}

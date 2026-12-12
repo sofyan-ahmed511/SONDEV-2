@@ -268,9 +268,9 @@ export function MegaNavbar() {
           className={`w-[92%] sm:w-[90%] max-w-none mx-auto pt-2.5 sm:pt-3.5 ${navVisible ? 'pointer-events-auto' : 'pointer-events-none'}`}
         >
           <div
-            className={`relative flex items-center justify-between h-16 sm:h-[68px] px-4 sm:px-5 rounded-[20px] border transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+            className={`relative flex items-center justify-between h-16 sm:h-[68px] px-4 sm:px-5 rounded-[20px] border transition-[background-color,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
               isScrolled
-                ? 'bg-white/90 backdrop-blur-xl border-[#D8E6FA]/90 shadow-[0_12px_36px_rgba(8,9,13,0.08),0_2px_12px_rgba(53,99,255,0.06)]'
+                ? 'bg-white/95 backdrop-blur-md border-[#D8E6FA]/90 shadow-[0_12px_36px_rgba(8,9,13,0.08),0_2px_12px_rgba(53,99,255,0.06)]'
                 : 'bg-transparent border-transparent shadow-none'
             }`}
           >
@@ -478,8 +478,8 @@ export function MegaNavbar() {
                   initial={{ opacity: 0, y: -12, scale: 0.98 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -12, scale: 0.98 }}
-                  transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                  className="rounded-[22px] sm:rounded-[24px] bg-white/98 backdrop-blur-3xl border border-[#D8E6FA] shadow-[0_30px_80px_rgba(0,102,255,0.12)] p-6 sm:p-7 text-start max-h-[calc(100vh-6.75rem)] overflow-y-auto"
+                  transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                  className="rounded-[22px] sm:rounded-[24px] bg-white/[0.98] backdrop-blur-md border border-[#D8E6FA] shadow-[0_24px_60px_rgba(0,102,255,0.12)] p-6 sm:p-7 text-start max-h-[calc(100vh-6.75rem)] overflow-y-auto"
                 >
                   <div className="space-y-4 pb-5">
                     <Link
@@ -538,12 +538,12 @@ export function MegaNavbar() {
             initial={{ opacity: 0, x: isRtl ? 60 : -60 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: isRtl ? 60 : -60 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 z-50 bg-[#F5F9FF]/98 backdrop-blur-3xl overflow-y-auto lg:hidden flex flex-col justify-between text-[#0B1324]"
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed inset-0 z-50 bg-[#F5F9FF] overflow-y-auto lg:hidden flex flex-col justify-between text-[#0B1324]"
           >
             <div>
               {/* Sidebar Header */}
-              <div className="sticky top-0 z-20 px-5 py-4 bg-white/95 backdrop-blur-xl border-b border-[#D8E6FA] flex items-center justify-between">
+              <div className="sticky top-0 z-20 px-5 py-4 bg-white/95 backdrop-blur-md border-b border-[#D8E6FA] flex items-center justify-between">
                 <Link href="/" onClick={closeAllMenus}>
                   <SondevLogo />
                 </Link>

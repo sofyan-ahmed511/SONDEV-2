@@ -123,7 +123,7 @@ export function ServiceDetailClient({
           </Link>
 
           <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#0066FF] bg-[#EFF6FF] px-3.5 py-1.5 rounded-full border border-[#CFE0FA]">
-            <span className="w-2 h-2 rounded-full bg-[#0066FF] animate-ping" />
+            <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#0066FF]" />
             <span>{t('Active Deployment Pods Ready', 'فرق هندسية متخصصة ومتاحة للبدء')}</span>
           </div>
         </motion.div>
